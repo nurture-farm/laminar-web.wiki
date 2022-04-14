@@ -1,4 +1,4 @@
-# Commiter
+# Commiters
 
 * Kishan Nigam
 * Abinasha Karana
