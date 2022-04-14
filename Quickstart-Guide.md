@@ -14,16 +14,16 @@ Your service will contain these APIs with the following details
 | InsertValues | INSERT INTO User(id,age) VALUES(?,?); | id:User.id,age:User.age | I |
 
 ### What You Need
-Please download the following files. You can open them in a code editor like VSCode and have a look before we begin the tutorial. To understand these files in-depth check this [guide](Sample input files with explanation).
+Please download the following files. You can open them in a code editor like VSCode and have a look before we begin the tutorial. To understand these files in-depth check this [guide](/nurture-farm/laminar-web/wiki/Example-input-files-with-explanation).
 
-1. Application.lam
-2. Dump.sql
-3. Config.json
+1. [Application.lam](https://drive.google.com/file/d/1zIf6LST9-A5eSGycksrjCsMdTl2dB5-z/view?usp=sharing)
+2. [Dump.sql](https://drive.google.com/file/d/1V04mVO67qNn6mugMD8K7tVwcQtsqfkW2/view?usp=sharing)
+3. [Config.json](https://drive.google.com/file/d/19EgyTi7JKbM6aJAITdQ1TpYaFSL26PIW/view?usp=sharing)
 
-To download and install the required dependencies follow this [guide](Required Dependencies).
+To download and install the required dependencies follow this [guide](/nurture-farm/laminar-web/wiki/Required-Dependencies).
 
 ### Uploading your files
-Go to [Laminar](http://internal-a2d376e6948514a73a514e3584160823-409853754.ap-south-1.elb.amazonaws.com/laminar) and upload your files or follow this [guide](How-to-Run-Laminar-in-Local) to run Laminar in your local.
+Follow this [guide](/nurture-farm/laminar-web/wiki/How-to-Run-Laminar-in-Local) to run Laminar in your local.
 ![image](https://user-images.githubusercontent.com/67927586/163378814-ce6da306-c694-452a-b18f-c43be8604091.png)
 
 ### Download, extract your Microservice.zip
@@ -61,8 +61,8 @@ If you did everything correctly, you will see the following in your terminal.
 
 
 # Congrats! You just made your Microservice with minimal effort!
-- Check out this [guide](Sample Generated Service) for a sample e-commerce service generated using
+- Check out this [guide](/nurture-farm/laminar-web/wiki/Example-Generated-Service) for a sample e-commerce service generated using
 laminar
-- To understand the auto-generated code, follow this [guide](Overview of Generated Files by Laminar)
-- To look at the generated files view this [guide](Example Generated Files)
-- Want to deploy your service? Follow this [guide](Deploying your Microservice)
+- To understand the auto-generated code, follow this [guide](/nurture-farm/laminar-web/wiki/Overview-of-Generated-Files-by-Laminar)
+- To look at the generated files view this [guide](/nurture-farm/laminar-web/wiki/Example-Generated-Files)
+- Want to deploy your service? Follow this [guide](/nurture-farm/laminar-web/wiki/Deploying-your-Microservice)
