@@ -5,8 +5,8 @@
 ### What you need
 - 5 minutes
 - Your favourite IDE
-- Follow this [guide](Required Dependencies) to make sure you have all the required dependencies
-- Follow this [guide](Getting started) to generate a service from Laminar if you have not done that yet
+- Follow this [guide](/nurture-farm/laminar-web/wiki/Required-Dependencies) to make sure you have all the required dependencies
+- Follow this [guide](/nurture-farm/laminar-web/wiki/Quickstart-Guide) to generate a service from Laminar if you have not done that yet
 
 ### Look for a file named `build_and_publish.sh` under your service directory
 ![image](https://user-images.githubusercontent.com/67927586/163363558-6741f3df-2c11-4379-bbbc-10d5e26ff2ef.png)
