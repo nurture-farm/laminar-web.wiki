@@ -3,13 +3,14 @@
 
 ### 1. config 
 <img width="1209" alt="image" src="https://user-images.githubusercontent.com/67927586/163367467-cf34a31e-a79e-4b06-99f8-acdf792a3fed.png">
-* Inside the `config` you will find [config.json](Example-Generated-Files#-configconfigjson) where you can change your service's configurations like host, port, database and other important configurations.
+
+* Inside the `config` you will find config.json where you can change your service's configurations like host, port, database and other important configurations.
 
 ### 2. core
 <img width="1216" alt="image" src="https://user-images.githubusercontent.com/67927586/163366484-f24cf9bd-1896-423d-96cc-cfbbd8ce6baf.png">Inside the core, you will find a folder called golang. Inside golang you will find config, database and hook.
 
 
-Inside the `hook` folder there are be two kinds of files. [hook.go](Example-Generated-Files#-hookhookgo) and [APIName.go](Example-Generated-Files#hookapinamego). 
+Inside the `hook` folder there are be two kinds of files. hook.go and APIName.go. 
 
 - In `hook.go` you write the code you want to execute before and after the server starts up in PreStartUpHook() and PostStartUpHook() methods respectively. 
 
@@ -19,41 +20,54 @@ Inside the `hook` folder there are be two kinds of files. [hook.go](Example-Gene
 
 ### 3. grpcClient
 <img width="1209" alt="image" src="https://user-images.githubusercontent.com/67927586/163368977-c77bffc1-207b-4fae-9a01-cad5a3550db5.png">
-Inside the `grpcClient` you will find [grpcClient.go](Example-Generated-Files#2-grpcclientgrpcclientgo). Methods already generated here for you to test each and every API you wrote in your `.lam` file. You can also write your client-side code here.
+
+Inside the `grpcClient` you will find `grpcClient.go`. Methods already generated here for you to test each and every API you wrote in your `.lam` file. You can also write your client-side code here.
 
 ### 4. zerotouch/golang
 <img width="1484" alt="image" src="https://user-images.githubusercontent.com/67927586/163369178-768a6730-c380-49dd-89f4-4360f81ba14b.png">
+
 #### zerotouch/golang/database
-<img width="1484" alt="image" src="https://user-images.githubusercontent.com/67927586/163369439-7c2574c4-504b-438d-962c-5af1fdd1917a.png">Inside `database` folder you will find `executor`, `mapper` and `models` folders, `common.go` and `query.go` file. Common.go contains the code which is commonly used in the service like getting a logger or creating DB connection. Now let us discuss the files inside the other three folders.[query.go](Example-Generated-Files#-databasequerygo) is a file where all the queries you wrote in your `.lam file` is present.
+<img width="1484" alt="image" src="https://user-images.githubusercontent.com/67927586/163369439-7c2574c4-504b-438d-962c-5af1fdd1917a.png">
+
+Inside `database` folder you will find `executor`, `mapper` and `models` folders, `common.go` and `query.go` file. Common.go contains the code which is commonly used in the service like getting a logger or creating DB connection. Now let us discuss the files inside the other three folders. query.go is a file where all the queries you wrote in your `.lam file` is present.
 
 **executor folder**
-* [executor.go](Example-Generated-Files#zerotouchgolangdatabaseexecutorexecutorgo): It initialises the driver and creates a connection with the database.
-* [helper.go](Example-Generated-Files#zerotouchgolangdatabaseexecutorhelpergo): It reads the model object and creates a slice of attributes of this object and returns the slice.
-* [service_executor.go](Example-Generated-Files#zerotouchgolangdatabaseexecutorservice_executorgo): It creates the model from the request inorder to convert the data type to SQL and then uses `helper.go` to get a slice of request parameters converted to sql types and then finally executes the query and get the response.
+* executor.go : It initialises the driver and creates a connection with the database.
+* helper.go: It reads the model object and creates a slice of attributes of this object and returns the slice.
+* service_executor.go: It creates the model from the request inorder to convert the data type to SQL and then uses `helper.go` to get a slice of request parameters converted to sql types and then finally executes the query and get the response.
 
 **mappers folder**
-* [mapper.go](Example-Generated-Files#zerotouchgolangdatabasemappermappergo): It creates a value object (VO) for request/response which is used to map golang data-type to SQL and vice versa.
+* mapper.go : It creates a value object (VO) for request/response which is used to map golang data-type to SQL and vice versa.
 
 **models folder**
-- [model.go](Example-Generated-Files#zerotouchgolangdatabasemodelsmodelsgo): Here request/responseVO struct is defined with appropriate SQL data-types.
+- model.go: Here request/responseVO struct is defined with appropriate SQL data-types.
 
 #### zerotouch/golang/metrics/metrics.go
-<img width="1484" alt="image" src="https://user-images.githubusercontent.com/67927586/163369895-60116aa4-4225-4ffe-8451-7bd994630ad9.png">Metrics for all the APIs are defined here in [metrics.go](Example-Generated-Files#zerotouchgolangmetricsmetricsgo) for monitoring the performance.
+<img width="1484" alt="image" src="https://user-images.githubusercontent.com/67927586/163369895-60116aa4-4225-4ffe-8451-7bd994630ad9.png">
+
+
+Metrics for all the APIs are defined here in metrics.go for monitoring the performance.
 
 #### zerotouch/golang/proto
-<img width="1484" alt="image" src="https://user-images.githubusercontent.com/67927586/163370187-72970d64-c7de-4d43-8038-10c13bfed700.png">Here your [service_name.proto](Example-Generated-Files#zerotouchgolangprotoexample_serviceproto) file is generated from your `.lam file` through which your gRPC APIs are generated.
+<img width="1484" alt="image" src="https://user-images.githubusercontent.com/67927586/163370187-72970d64-c7de-4d43-8038-10c13bfed700.png">Here your service_name.proto file is generated from your `.lam file` through which your gRPC APIs are generated.
 
 #### zerotouch/golang/service/service.go
-<img width="1484" alt="image" src="https://user-images.githubusercontent.com/67927586/163370332-22e0d1d7-a585-4f64-8168-2b1042819ea5.png">[server.go](Example-Generated-Files#zerotouchgolangsetupservergo) makes calls to methods in [service.go](Example-Generated-Files#zerotouchgolangserviceservicego). It first executes the `onRequest` code written in the hook file of an API then calls `RequestExecutor` of `executor.go`. If some error occurs then `onError` code of the hook is executed.
+<img width="1484" alt="image" src="https://user-images.githubusercontent.com/67927586/163370332-22e0d1d7-a585-4f64-8168-2b1042819ea5.png"> server.go makes calls to methods in service.go. It first executes the `onRequest` code written in the hook file of an API then calls `RequestExecutor` of `executor.go`. If some error occurs then `onError` code of the hook is executed.
 
 #### zerotouch/golang/setup/server.go
-<img width="1484" alt="image" src="https://user-images.githubusercontent.com/67927586/163370538-2a40b7c5-e083-4b35-baa5-44003bc4768d.png">[server.go](Example-Generated-Files#zerotouchgolangsetupservergo) is the entry point of an API call. It calls the methods inside `service.go`.
+<img width="1484" alt="image" src="https://user-images.githubusercontent.com/67927586/163370538-2a40b7c5-e083-4b35-baa5-44003bc4768d.png"> 
+
+server.go is the entry point of an API call. It calls the methods inside `service.go`.
 
 #### zerotouch/golang/main.go
-<img width="1484" alt="image" src="https://user-images.githubusercontent.com/67927586/163370885-f965dd65-8036-4358-9b07-3b24505e57c3.png">[main.go](Example-Generated-Files#zerotouchgolangmaingo) starts the server. First, we start the monitoring with `Prometheus`. After which `PreStartUpHook` is called, then the server is started and post this `PostStartUpHook` code is executed. 
+<img width="1484" alt="image" src="https://user-images.githubusercontent.com/67927586/163370885-f965dd65-8036-4358-9b07-3b24505e57c3.png"> 
+
+main.go starts the server. First, we start the monitoring with `Prometheus`. After which `PreStartUpHook` is called, then the server is started and post this `PostStartUpHook` code is executed. 
 
 ### 4.run_local.h
-<img width="1484" alt="image" src="https://user-images.githubusercontent.com/67927586/163370920-e4d599b8-2096-485c-a953-3dfa6dee24e5.png">[run_local.sh](Example-Generated-Files#zerotouchgolangrun_localsh) is used to run the server in your local. You need to configure your local database login credentials from here.
+<img width="1484" alt="image" src="https://user-images.githubusercontent.com/67927586/163370920-e4d599b8-2096-485c-a953-3dfa6dee24e5.png"> 
+
+run_local.sh is used to run the server in your local. You need to configure your local database login credentials from here.
 
 
 
