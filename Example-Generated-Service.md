@@ -1,7 +1,7 @@
 ## This guide gives you an eCommerce service generated using the Laminar
 ### What you need
 1. 5 mins
-2. Download[LINK] the zip and extract it
+2. [Download](https://drive.google.com/file/d/1MWvkGA730PjGsLCe6xb1rvgXbptJh4CC/view) the zip and extract it
 3. Your favourite IDE
 
 ### Problem statement 
@@ -81,4 +81,4 @@ go run grpcClient.go
 ### Congrats! Now follow the instructions on the terminal and use the service!
 ![image](https://user-images.githubusercontent.com/67927586/163379862-a9cad1fe-bfcf-4f0c-bbd4-c3348bed3d41.png)
 
-To understand the auto-generated file, follow this [guide](Overview of Generated Files by Laminar).
+To understand the auto-generated file, follow this [guide](/nurture-farm/laminar-web/wiki/Overview-of-Generated-Files-by-Laminar).
