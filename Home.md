@@ -21,15 +21,7 @@ The vision is to support more databases in the future through standard language 
 ### How does Laminar generates your code?
 <div class="center">
 
-```mermaid
-graph TD
-    A[Required files are uploaded] --> B[Sql file is read and dummy database is created with user and app config table]
-    B --> C[Config file is read and all the configurations are set according to that. <br/> Required AST objects are added to a list which will be used later to modify respective templates]
-    C --> D[Data types are read from the generated tables <br/> and a hash-map with key = String and value =  FieldDetail is generated.]
-    D --> E[Lam file is read and a list of AppConfigVO objects called entries are generared. <br/> Each entry represents an API and contains all information about it like SQL statement, SQL params etc]
-    E --> F[Finally, we process all the entries and generate the boilerplate code for each entry in  <br/>the list with help of data extracted before and predefined templates]
-    F --> G[DummyDB is dropped. Microservice is downloaded in zip]
-```
+<img width="977" alt="image" src="https://user-images.githubusercontent.com/67927586/163362604-61e92c9c-8981-4d7a-a1be-50e0bef88a53.png">
 </div>
 
 ## Table of Contents
